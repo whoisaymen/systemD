@@ -1370,14 +1370,7 @@ const FestivalContent: React.FC<FestivalContentProps> = ({
 			) ?? [],
 		[festival?.blocks],
 	)
-	const eventsAccordionValue = useMemo(() => {
-		const eventsBlockIndex = accordionBlocks.findIndex(
-			(block: any) => block._type === 'onTourBlock' && block.show !== false,
-		)
-
-		return eventsBlockIndex >= 0 ? `events-${eventsBlockIndex}` : ''
-	}, [accordionBlocks])
-	const mobileSections: MobileSection[] = accordionBlocks.flatMap(
+	const accordionSections: MobileSection[] = accordionBlocks.flatMap(
 		(block: any, index: number) => {
 			if (block.show === false) return []
 
@@ -1430,7 +1423,11 @@ const FestivalContent: React.FC<FestivalContentProps> = ({
 			}
 		},
 	)
-	const [accordionValue, setAccordionValue] = useState(eventsAccordionValue)
+	const defaultAccordionValue =
+		accordionSections.find(({ value }) => value.startsWith('events-'))?.value ??
+		accordionSections[0]?.value ??
+		''
+	const [accordionValue, setAccordionValue] = useState(defaultAccordionValue)
 	const [isDesktop, setIsDesktop] = useState(false)
 
 	useEffect(() => {
@@ -1438,17 +1435,17 @@ const FestivalContent: React.FC<FestivalContentProps> = ({
 		const updateLayout = () => {
 			setIsDesktop(desktopQuery.matches)
 			if (!desktopQuery.matches) {
-				setAccordionValue((value) => value || eventsAccordionValue)
+				setAccordionValue((value) => value || defaultAccordionValue)
 			}
 		}
 		updateLayout()
 		desktopQuery.addEventListener('change', updateLayout)
 		return () => desktopQuery.removeEventListener('change', updateLayout)
-	}, [eventsAccordionValue])
+	}, [defaultAccordionValue])
 
 	useEffect(() => {
-		setAccordionValue(eventsAccordionValue)
-	}, [eventsAccordionValue, festival?._id])
+		setAccordionValue(defaultAccordionValue)
+	}, [defaultAccordionValue, festival?._id])
 
 	const handleAccordionValueChange = (value: string) => {
 		if (value === accordionValue) return
@@ -1537,7 +1534,7 @@ const FestivalContent: React.FC<FestivalContentProps> = ({
 				>
 					<MobileSectionMenu
 						id="festival-mobile-menu"
-						sections={mobileSections}
+						sections={accordionSections}
 						value={accordionValue}
 						onValueChange={handleAccordionValueChange}
 						panelIdPrefix="festival-panel"

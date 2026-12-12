@@ -201,36 +201,38 @@ test('mobile starts in the current month, filters days, and carries multi-day ev
 		const { default: FestivalContent } =
 			await import('../src/components/festival/FestivalContent')
 		scrolls = 0
-		await act(async () =>
-			root.render(
-				provider(
-					<FestivalContent
-						language="en"
-						festival={{
-							_id: 'festival',
-							blocks: [
-								{
-									_type: 'visionBlock',
-									visionTitle: localized('Our vision'),
-									vision: [{ text: localized('Our vision content') }],
-								},
-								{ _type: 'onTourBlock', events },
-								{
-									_type: 'customTextBlock',
-									title: localized('Entry'),
-									content: localized('Entry content'),
-								},
-								{
-									_type: 'customTextBlock',
-									title: localized('Hidden'),
-									show: false,
-								},
-							],
-						}}
-					/>,
+		const renderFestival = (showEvents: boolean) =>
+			act(async () =>
+				root.render(
+					provider(
+						<FestivalContent
+							language="en"
+							festival={{
+								_id: 'festival',
+								blocks: [
+									{
+										_type: 'visionBlock',
+										visionTitle: localized('Our vision'),
+										vision: [{ text: localized('Our vision content') }],
+									},
+									{ _type: 'onTourBlock', events, show: showEvents },
+									{
+										_type: 'customTextBlock',
+										title: localized('Entry'),
+										content: localized('Entry content'),
+									},
+									{
+										_type: 'customTextBlock',
+										title: localized('Hidden'),
+										show: false,
+									},
+								],
+							}}
+						/>,
+					),
 				),
-			),
-		)
+			)
+		await renderFestival(true)
 		const menu = host.querySelector('[data-testid="festival-mobile-menu"]')!
 		assert.equal(menu.querySelectorAll('button').length, 3)
 		assert.equal(
@@ -261,6 +263,20 @@ test('mobile starts in the current month, filters days, and carries multi-day ev
 		)
 		assert.equal(menu.lastElementChild?.textContent, 'Events')
 		assert.ok(host.querySelector('[data-testid="festival-mobile-calendar"]'))
+		await renderFestival(false)
+		assert.equal(menu.querySelectorAll('button').length, 2)
+		assert.equal(
+			menu.querySelector('[aria-pressed="true"]')?.textContent,
+			'Our vision',
+		)
+		assert.match(
+			host.querySelector('[role="region"][data-state="open"]')!.textContent!,
+			/Our vision content/,
+		)
+		assert.equal(
+			host.querySelector('[data-testid="festival-mobile-calendar"]'),
+			null,
+		)
 	} finally {
 		await act(async () => root.unmount())
 		dom.window.close()

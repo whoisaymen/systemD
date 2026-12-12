@@ -29,6 +29,7 @@ interface LogoComponentProps {
 		icon?: string
 	}
 	className?: string
+	isDutch?: boolean
 }
 
 const theme = {
@@ -132,6 +133,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
 				<Component
 					className={`h-full w-full overflow-visible text-primary group-hover:text-primary ${rotation}`}
 					theme={theme.dark}
+					isDutch={locale === 'nl'}
 				/>
 			</motion.div>
 		</Link>

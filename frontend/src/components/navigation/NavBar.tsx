@@ -356,6 +356,7 @@ const NavBar = ({
 	const router = useRouter()
 	const pathname = usePathname()
 	const tMenu = useTranslations('menu')
+	const isDutch = locale === 'nl'
 	const reduceMotion = useReducedMotion()
 	const shouldReduceMotion = reduceMotion === true
 	const normalizedPathname = pathname.replace(/\/$/, '')
@@ -543,7 +544,7 @@ const NavBar = ({
 							{...navItemProps}
 							isActive={isActive('fabrique')}
 							href={`/${locale}/fabrique`}
-							label="Fabrique"
+							label={isDutch ? 'Fabriek' : 'Fabrique'}
 							folderTab={isFabriqueRoute ? 'fabrique' : undefined}
 						>
 							{(shouldAnimate, isActive, isHovered) => (
@@ -552,6 +553,7 @@ const NavBar = ({
 										theme={getThemeColors(isHovered, isActive)}
 										className="z-10 overflow-visible"
 										forceHovered={shouldAnimate}
+										isDutch={isDutch}
 									/>
 								</div>
 							)}
@@ -561,7 +563,7 @@ const NavBar = ({
 							{...navItemProps}
 							isActive={isActive('equipe')}
 							href={`/${locale}/equipe`}
-							label="Équipe"
+							label={isDutch ? 'Team' : 'Équipe'}
 							folderTab={isEquipeRoute ? 'equipe' : undefined}
 						>
 							{(shouldAnimate, isActive, isHovered) => (
@@ -570,6 +572,7 @@ const NavBar = ({
 										theme={getThemeColors(isHovered, isActive)}
 										className="h-full w-full overflow-visible"
 										forceHovered={shouldAnimate}
+										isDutch={isDutch}
 									/>
 								</div>
 							)}
