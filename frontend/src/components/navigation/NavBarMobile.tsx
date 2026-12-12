@@ -151,6 +151,7 @@ const NavBarMobile = ({
 				<EquipeLogoMobile
 					theme={themeColors.dark}
 					className="mt-2 overflow-visible text-dark"
+					isDutch={locale === 'nl'}
 				/>
 			)
 		} else if (pathname.includes('/fabrique')) {
@@ -158,6 +159,7 @@ const NavBarMobile = ({
 				<FabriqueLogoMobile
 					theme={themeColors.fabrique}
 					className="overflow-visible text-dark"
+					isDutch={locale === 'nl'}
 				/>
 			)
 		} else if (pathname.includes('/about')) {
